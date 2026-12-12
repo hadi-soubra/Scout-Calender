@@ -1,36 +1,22 @@
 <div class="shell" [class.locked]="!auth.user()" [attr.inert]="auth.user() ? null : ''">
-  <header class="top">
-    <div class="title">
-      <h1>Beirut 02 Calendar</h1>
-      @if (auth.user(); as u) {
-        <span class="chip" [style.background]="tint(u.color, 0.75)">{{ u.unitName }}</span>
-      }
-    </div>
-    @if (auth.user()) {
-      <button class="btn ghost logout" (click)="logout()">Log out</button>
-    }
-  </header>
+  <app-sidebar [class.open]="menuOpen()" (navigate)="menuOpen.set(false)" />
+  @if (menuOpen()) {
+    <div class="scrim" (click)="menuOpen.set(false)"></div>
+  }
 
+  <div class="content">
+    <!-- Narrower screens only: the sidebar is a menu behind this button. -->
+    <header class="bar">
+      <button class="menu" aria-label="Open menu" (click)="menuOpen.set(true)">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" /></svg>
+      </button>
+      <h1>{{ page.current() }}</h1>
+    </header>
 
-  <div class="layout">
-    <main class="panel">
-      <app-calendar (create)="onCreate($event)" (loaded)="month.set($event)"
-        (open)="dialog.set({ pin: $event })" (error)="showToast($event)" />
-    </main>
-    <aside class="panel side">
-      <app-pin-list [title]="month().title" [pins]="month().pins" (open)="dialog.set({ pin: $event })" />
-    </aside>
+    <router-outlet />
   </div>
 </div>
 
 @if (auth.checked() && !auth.user()) {
   <app-login-overlay />
-}
-
-@if (dialog(); as target) {
-  <app-event-dialog [target]="target" (saved)="onSaved()" (closed)="dialog.set(null)" />
-}
-
-@if (toast()) {
-  <div class="toast" role="status">{{ toast() }}</div>
 }

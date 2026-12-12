@@ -1,0 +1,27 @@
+<a class="brand" routerLink="/" (click)="navigate.emit()">{{ title() }}</a>
+
+<nav aria-label="Pages">
+  @for (task of tasks(); track task.path) {
+    <a class="item" [routerLink]="'/' + task.path" routerLinkActive="active" ariaCurrentWhenActive="page"
+      (click)="navigate.emit()">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        @switch (task.icon) {
+          @case ('calendar') {
+            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+            <path d="M3.5 10h17M8 3v4M16 3v4" />
+          }
+          @case ('form') {
+            <path d="M9 4.5H7.5A2.5 2.5 0 0 0 5 7v11.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V7a2.5 2.5 0 0 0-2.5-2.5H15" />
+            <rect x="9" y="2.75" width="6" height="3.5" rx="1" />
+            <path d="m9 13.5 2 2 4-4" />
+          }
+        }
+      </svg>
+      <span>{{ task.title }}</span>
+    </a>
+  }
+</nav>
+
+@if (auth.user()) {
+  <button class="btn logout" (click)="auth.logout()">Log out</button>
+}

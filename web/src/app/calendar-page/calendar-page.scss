@@ -1,0 +1,46 @@
+// Desktop: the calendar stretches to fill the screen height and the list scrolls inside
+// its own box. The shell gives this page exactly one screen: see styles.scss.
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+
+  @media (min-width: 900px) {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+
+.side {
+  @media (min-width: 900px) {
+    overflow-y: auto;
+  }
+}
+
+main.panel {
+  @media (min-width: 900px) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
+    app-calendar {
+      flex: 1;
+      min-height: 0;
+    }
+  }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.875rem;
+  box-shadow: var(--shadow-lg);
+}

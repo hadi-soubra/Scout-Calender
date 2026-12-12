@@ -46,6 +46,7 @@
             "deleteOutputPath": false,
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "allowedCommonJsDependencies": ["html2canvas", "core-js", "raf", "rgbcolor"],
             "assets": [
               {
                 "glob": "**/*",

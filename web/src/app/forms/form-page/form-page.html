@@ -1,0 +1,104 @@
+<main class="panel">
+  <header class="intro">
+    <h2>{{ form().title }}</h2>
+    @if (form().intro) {
+      <p>{{ form().intro }}</p>
+    }
+  </header>
+
+  @for (section of form().sections; track section.title) {
+    <section>
+      <h3>{{ section.title }}</h3>
+      @if (section.note) {
+        <p class="note">{{ section.note }}</p>
+      }
+      <div class="fields">
+        @for (field of section.fields; track field.id) {
+          <div [class]="'field ' + field.type" [class.missing]="missing().has(field.id)">
+            @switch (field.type) {
+              @case ('rating') {
+                <div>
+                  <span class="label" [id]="'l-' + field.id">
+                    {{ field.label }}@if (field.required) {<span class="req" aria-hidden="true"> *</span>}
+                  </span>
+                  <span class="hint">{{ ratingLabel(field.id) }}</span>
+                </div>
+                <div class="options scale" role="radiogroup" [attr.aria-labelledby]="'l-' + field.id">
+                  @for (n of scale; track n) {
+                    <label class="option" [title]="ratingLabels[n - 1]">
+                      <input type="radio" [attr.id]="$first ? 'f-' + field.id : null" [name]="'r-' + field.id"
+                        [checked]="value(field.id) === '' + n" (change)="set(field.id, '' + n)" />
+                      <span>{{ n }}</span>
+                    </label>
+                  }
+                </div>
+              }
+              @case ('choice') {
+                <span class="label" [id]="'l-' + field.id">
+                  {{ field.label }}@if (field.required) {<span class="req" aria-hidden="true"> *</span>}
+                </span>
+                <div class="options" role="radiogroup" [attr.aria-labelledby]="'l-' + field.id">
+                  @for (option of field.options; track option) {
+                    <label class="option">
+                      <input type="radio" [attr.id]="$first ? 'f-' + field.id : null" [name]="'r-' + field.id"
+                        [checked]="value(field.id) === option" (change)="set(field.id, option)" />
+                      <span>{{ option }}</span>
+                    </label>
+                  }
+                </div>
+              }
+              @case ('textarea') {
+                <label class="label" [for]="'f-' + field.id">
+                  {{ field.label }}@if (field.required) {<span class="req" aria-hidden="true"> *</span>}
+                </label>
+                @if (field.hint) {
+                  <span class="hint">{{ field.hint }}</span>
+                }
+                <textarea [id]="'f-' + field.id" rows="4" [placeholder]="field.placeholder ?? ''"
+                  [value]="value(field.id)" (input)="set(field.id, $any($event.target).value)"></textarea>
+              }
+              @default {
+                <label class="label" [for]="'f-' + field.id">
+                  {{ field.label }}@if (field.required) {<span class="req" aria-hidden="true"> *</span>}
+                </label>
+                @if (field.hint) {
+                  <span class="hint">{{ field.hint }}</span>
+                }
+                <input [id]="'f-' + field.id" [type]="field.type" [placeholder]="field.placeholder ?? ''"
+                  [attr.inputmode]="field.type === 'number' ? 'numeric' : null" [attr.min]="field.type === 'number' ? 0 : null"
+                  [value]="value(field.id)" (input)="set(field.id, $any($event.target).value)" />
+              }
+            }
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <footer>
+    @if (missingLabels().length) {
+      <p class="error" role="alert">Please fill in: {{ missingLabels().join(', ') }}.</p>
+    }
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    @if (done()) {
+      <p class="done" role="status">PDF downloaded. Send it to the group leader.</p>
+    }
+    <div class="actions">
+      @if (confirmClear()) {
+        <span class="confirm">Clear all answers?</span>
+        <button class="btn danger" (click)="clear()">Yes, clear</button>
+        <button class="btn ghost" (click)="confirmClear.set(false)">No</button>
+      } @else {
+        <button class="btn ghost" (click)="confirmClear.set(true)">Clear form</button>
+        <span class="spacer"></span>
+        <button class="btn primary" [disabled]="busy()" (click)="download()">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9m-3.75-3.75L10 12.5l3.75-3.75M4 16h12" /></svg>
+          {{ busy() ? 'Preparing…' : 'Download PDF' }}
+        </button>
+      }
+    </div>
+    <p class="privacy">Your answers are kept on this device until you clear the form. Nothing is sent from the portal.</p>
+  </footer>
+</main>

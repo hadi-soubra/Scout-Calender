@@ -1,10 +1,22 @@
-# Beirut 02 Calendar
+# Beirut 02 Portal
 
-A shared calendar for the group. Each unit signs in with its own account and pins its events, so everyone can see what's happening at the same time.
+One place for the group's leaders to get things done. Each unit signs in with its own account; the calendar opens first and the sidebar links to every other page:
 
-- **Frontend:** Angular, with FullCalendar for the month, week and list views (`web/`)
+- **Calendar:** every unit pins its events, so everyone can see what's happening at the same time.
+- **Evaluation form:** fill it in, download it as a PDF and send it to the group leader. Nothing is sent or stored by the portal; a draft is kept in the browser until the form is cleared.
+
+How it's built:
+
+- **Frontend:** Angular, with FullCalendar for the calendar and jsPDF for the PDF downloads (`web/`)
 - **Backend:** a Cloudflare Worker using Hono (`worker/`), with a Cloudflare D1 database (`migrations/`)
 - **Accounts:** one per unit. A unit can edit only its own pins; the Group (admin) account can edit everything.
+
+## Adding or changing tasks
+
+- **Pages** are listed in `web/src/app/tasks.ts`. The sidebar links and the URLs are built from that list, in order, and the first one is the page that opens first. To show a task to some accounts only, give it `visibleTo: groupOnly` (the Group account) or `visibleTo: unitsOnly('unit@email', …)`. Hiding a task this way only affects the site's pages; if a task ever reads or saves data, the worker must check access too.
+- **The evaluation form's questions** are in `web/src/app/forms/evaluation.form.ts`. Field types: `text`, `textarea`, `number`, `date`, `rating` (1–5) and `choice`. The page and the PDF are both drawn from that file.
+- **Another form:** copy `evaluation.form.ts`, give it a new `id`, and add a task for it in `tasks.ts` with `data: { form: yourForm }`.
+- The PDF can show English letters, accents and common punctuation. Emoji are dropped, and Arabic text is refused with a message asking for English letters.
 
 ## First-time setup
 

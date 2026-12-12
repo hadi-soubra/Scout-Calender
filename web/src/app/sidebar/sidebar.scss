@@ -1,0 +1,99 @@
+// Wide screens: always in view on the left. Narrower screens: a menu that slides in
+// from the left (opened from the bar in app.html, which sets the .open class).
+// Signed in, the background is the unit's colour and the text white or dark to suit it
+// (set in sidebar.ts), so everything below is drawn in currentColor.
+:host {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 18px 14px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  overflow-y: auto;
+
+  @media (max-width: 1099px) {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 30;
+    width: min(270px, 85vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 200ms ease, visibility 200ms;
+  }
+}
+
+:host(.themed) {
+  border-right-color: transparent;
+}
+
+:host(.open) {
+  transform: none;
+  visibility: visible;
+  box-shadow: var(--shadow-lg);
+}
+
+.brand {
+  display: block;
+  padding: 6px 10px 20px;
+  color: inherit;
+  font-size: 1.1rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+nav {
+  display: grid;
+  gap: 2px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 550;
+  text-decoration: none;
+  opacity: 0.8;
+  transition: background 120ms, opacity 120ms;
+
+  &:hover {
+    background: color-mix(in srgb, currentColor 9%, transparent);
+    opacity: 1;
+  }
+
+  &.active {
+    background: color-mix(in srgb, currentColor 16%, transparent);
+    font-weight: 650;
+    opacity: 1;
+  }
+
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.logout {
+  width: 100%;
+  margin-top: auto;
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
+  background: transparent;
+  color: inherit;
+
+  &:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}

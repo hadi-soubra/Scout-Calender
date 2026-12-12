@@ -1,0 +1,15 @@
+<main class="panel">
+  <app-calendar (create)="onCreate($event)" (loaded)="month.set($event)"
+    (open)="dialog.set({ pin: $event })" (error)="showToast($event)" />
+</main>
+<aside class="panel side">
+  <app-pin-list [title]="month().title" [pins]="month().pins" (open)="dialog.set({ pin: $event })" />
+</aside>
+
+@if (dialog(); as target) {
+  <app-event-dialog [target]="target" (saved)="onSaved()" (closed)="dialog.set(null)" />
+}
+
+@if (toast()) {
+  <div class="toast" role="status">{{ toast() }}</div>
+}

@@ -8,7 +8,7 @@ import { apiError } from '../services/api-error';
   imports: [FormsModule],
   template: `
     <form class="card" (ngSubmit)="submit()">
-      <h1>Beirut 02 Calendar</h1>
+      <h1>Beirut 02 Portal</h1>
       <p class="sub">Sign in with your unit account to continue.</p>
       <input name="email" type="email" autocomplete="username" placeholder="Email"
         [(ngModel)]="email" autofocus />

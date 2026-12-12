@@ -47,6 +47,29 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+// The calendar page fills exactly one screen on desktop, with no page scroll; every other
+// page scrolls normally. This lives here because it styles the shell from the page inside it.
+@media (min-width: 900px) {
+  .content:has(app-calendar-page) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    padding-bottom: 24px;
+  }
+}
+
+.panel {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+
+  @media (max-width: 639px) {
+    padding: 12px;
+  }
+}
+
 input,
 textarea {
   width: 100%;
